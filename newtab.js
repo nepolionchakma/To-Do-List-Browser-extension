@@ -8,7 +8,7 @@
     history: [],
     currentCategory: null,
     theme: 'light',
-    countdown: null,
+    countdowns: [],
     _bgIdx: 0,
     _ready: false
   };
@@ -38,9 +38,13 @@
       state.categories.push({ id: 'default', name: 'General' });
       state.currentCategory = 'default';
     }
-    if (state.countdown && typeof state.countdown.target === 'string') {
-      state.countdown.target = new Date(state.countdown.target).getTime();
+    if (state.countdown) {
+      if (typeof state.countdown.target === 'string') state.countdown.target = new Date(state.countdown.target).getTime();
+      state.countdowns = [state.countdown];
+      state.countdown = undefined;
     }
+    if (!Array.isArray(state.countdowns)) state.countdowns = [];
+    state.countdowns.forEach(c => { if (typeof c.target === 'string') c.target = new Date(c.target).getTime(); });
     state._ready = true;
   }
 
@@ -53,7 +57,7 @@
           history: state.history,
           currentCategory: state.currentCategory,
           theme: state.theme,
-          countdown: state.countdown
+          countdowns: state.countdowns
         }
       });
     } catch (e) { console.error('Save error:', e); }
@@ -183,9 +187,10 @@
     `).join('');
   }
 
-  function computeCountdown() {
-    if (!state.countdown || state.countdown.target == null) return null;
-    const diff = state.countdown.target - Date.now();
+  let _cdEditingId = null;
+
+  function computeCd(ts) {
+    const diff = ts - Date.now();
     if (diff <= 0) return { expired: true };
     const days = Math.floor(diff / 86400000);
     const hours = Math.floor((diff % 86400000) / 3600000);
@@ -194,22 +199,32 @@
     return { days, hours, minutes, seconds, expired: false };
   }
 
-  function renderCountdown() {
-    const area = document.getElementById('countdown-area');
-    const cd = computeCountdown();
-    if (!state.countdown || state.countdown.target == null) {
-      area.innerHTML = `<button class="countdown-pill empty" id="openCdBtn">+ Countdown</button>`;
+  function formatCdTime(cd) {
+    if (!cd || cd.expired) return 'Expired';
+    const p = [];
+    if (cd.days > 0) p.push(`${cd.days}d`);
+    p.push(`${cd.hours}h ${cd.minutes}m ${cd.seconds}s`);
+    return p.join(' ');
+  }
+
+  function renderCountdowns() {
+    const container = document.getElementById('countdowns-list');
+    if (!state.countdowns.length) {
+      container.innerHTML = '';
       return;
     }
-    if (!cd || cd.expired) {
-      area.innerHTML = `<button class="countdown-pill" id="openCdBtn" style="background:var(--danger)">${esc(state.countdown.title || 'Countdown')} — Expired</button>`;
-      return;
-    }
-    const parts = [];
-    if (cd.days > 0) parts.push(`${cd.days}d`);
-    parts.push(`${cd.hours}h ${cd.minutes}m ${cd.seconds}s`);
-    const label = state.countdown.title ? `${esc(state.countdown.title)} — ` : '';
-    area.innerHTML = `<button class="countdown-pill" id="openCdBtn">${label}<span class="cd-value">${parts.join(' ')}</span></button>`;
+    container.innerHTML = state.countdowns.map(c => {
+      const r = computeCd(c.target);
+      const cls = r && r.expired ? 'countdown-card expired' : 'countdown-card';
+      const timeStr = formatCdTime(r);
+      const label = c.title ? `${esc(c.title)}` : 'Countdown';
+      return `<div class="${cls}" data-id="${c.id}">
+        <span class="cd-label">${label}</span>
+        <span class="cd-sep">—</span>
+        <span class="cd-time">${timeStr}</span>
+        <button class="cd-delete" data-id="${c.id}">&times;</button>
+      </div>`;
+    }).join('');
   }
 
   function tsToLocalStr(ts) {
@@ -219,32 +234,39 @@
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
-  function openCountdownModal() {
-    document.getElementById('cd-title').value = state.countdown?.title || '';
-    document.getElementById('cd-datetime').value = tsToLocalStr(state.countdown?.target);
-    document.getElementById('cd-remove-btn').style.display = state.countdown?.target ? 'block' : 'none';
-    document.querySelector('#countdown-modal .modal-header h2').textContent = state.countdown?.target ? 'Edit Countdown' : 'New Countdown';
-    document.getElementById('countdown-modal').classList.remove('hidden');
+  function openCdModal(id) {
+    _cdEditingId = id;
+    const cd = id ? state.countdowns.find(c => c.id === id) : null;
+    document.getElementById('cd-title').value = cd?.title || '';
+    document.getElementById('cd-datetime').value = tsToLocalStr(cd?.target);
+    document.getElementById('cd-delete-btn').style.display = cd ? 'block' : 'none';
+    document.getElementById('cd-modal-title').textContent = cd ? 'Edit Countdown' : 'New Countdown';
+    document.getElementById('cd-modal').classList.remove('hidden');
   }
 
-  function saveCountdown() {
+  function saveCd() {
     const title = document.getElementById('cd-title').value.trim();
     const raw = document.getElementById('cd-datetime').value;
     if (!raw) return;
-    state.countdown = {
-      title,
-      target: new Date(raw).getTime()
-    };
+    const target = new Date(raw).getTime();
+    if (_cdEditingId) {
+      const cd = state.countdowns.find(c => c.id === _cdEditingId);
+      if (cd) { cd.title = title; cd.target = target; }
+    } else {
+      state.countdowns.push({ id: generateId(), title, target });
+    }
+    _cdEditingId = null;
     saveState();
-    document.getElementById('countdown-modal').classList.add('hidden');
-    renderCountdown();
+    document.getElementById('cd-modal').classList.add('hidden');
+    renderCountdowns();
   }
 
-  function removeCountdown() {
-    state.countdown = null;
+  function deleteCd(id) {
+    state.countdowns = state.countdowns.filter(c => c.id !== id);
+    _cdEditingId = null;
     saveState();
-    document.getElementById('countdown-modal').classList.add('hidden');
-    renderCountdown();
+    document.getElementById('cd-modal').classList.add('hidden');
+    renderCountdowns();
   }
 
   function esc(str) {
@@ -407,8 +429,8 @@
     setInterval(renderDateTime, 1000);
 
     renderCategories();
-    renderCountdown();
-    setInterval(renderCountdown, 1000);
+    renderCountdowns();
+    setInterval(renderCountdowns, 1000);
     renderTasks();
 
     document.getElementById('addTaskBtn').addEventListener('click', addTask);
@@ -458,17 +480,25 @@
 
     document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 
-    document.getElementById('countdown-area').addEventListener('click', e => {
-      if (e.target.closest('#openCdBtn')) openCountdownModal();
+    document.getElementById('countdowns-list').addEventListener('click', e => {
+      const card = e.target.closest('.countdown-card');
+      if (!card) return;
+      if (e.target.classList.contains('cd-delete')) {
+        deleteCd(e.target.dataset.id);
+        return;
+      }
+      openCdModal(card.dataset.id);
     });
 
-    document.getElementById('cd-save-btn').addEventListener('click', saveCountdown);
-    document.getElementById('cd-remove-btn').addEventListener('click', removeCountdown);
+    document.getElementById('addCdBtn').addEventListener('click', () => openCdModal(null));
+
+    document.getElementById('cd-save-btn').addEventListener('click', saveCd);
+    document.getElementById('cd-delete-btn').addEventListener('click', () => deleteCd(_cdEditingId));
     document.getElementById('cd-title').addEventListener('keydown', e => {
-      if (e.key === 'Enter') saveCountdown();
+      if (e.key === 'Enter') saveCd();
     });
     document.getElementById('cd-datetime').addEventListener('keydown', e => {
-      if (e.key === 'Enter') saveCountdown();
+      if (e.key === 'Enter') saveCd();
     });
 
     document.getElementById('historyBtn').addEventListener('click', openHistory);

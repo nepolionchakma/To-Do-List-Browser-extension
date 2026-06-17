@@ -216,50 +216,98 @@ html, body {
   color: var(--accent);
 }
 
-/* Countdown */
-#countdown-area {
-  margin-left: auto;
+/* Countdowns */
+#countdowns-section {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
 }
 
-.countdown-pill {
+#countdowns-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.countdown-card {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 12px;
   cursor: pointer;
-  background: var(--accent);
-  color: white;
-  border: none;
-  transition: opacity 0.2s;
-  white-space: nowrap;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  transition: all 0.2s;
+  backdrop-filter: blur(8px);
 }
 
-.countdown-pill:hover {
-  opacity: 0.85;
+.countdown-card:hover {
+  border-color: var(--accent);
 }
 
-.countdown-pill.empty {
-  background: none;
-  border: 1px dashed var(--text-muted);
-  color: var(--text-muted);
+.countdown-card .cd-label {
   font-weight: 500;
 }
 
-.countdown-pill.empty:hover {
+.countdown-card .cd-sep {
+  opacity: 0.3;
+}
+
+.countdown-card .cd-time {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.countdown-card.expired {
+  border-color: var(--danger);
+  opacity: 0.7;
+}
+
+.countdown-card.expired .cd-time {
+  color: var(--danger);
+}
+
+.countdown-card .cd-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-muted);
+  padding: 0 2px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.countdown-card:hover .cd-delete {
+  opacity: 0.6;
+}
+
+.countdown-card .cd-delete:hover {
+  opacity: 1;
+  color: var(--danger);
+}
+
+#addCdBtn {
+  background: none;
+  border: 1px dashed var(--text-muted);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#addCdBtn:hover {
   border-color: var(--accent);
   color: var(--accent);
-}
-
-.countdown-pill .cd-title {
-  opacity: 0.85;
-  font-weight: 400;
-}
-
-.countdown-pill .cd-value {
-  letter-spacing: 0.02em;
 }
 
 .btn-danger {

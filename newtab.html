@@ -26,7 +26,11 @@
       <div id="categories-bar">
         <div id="categories-list"></div>
         <button id="addCategoryBtn" title="Add Category">+ New Category</button>
-        <div id="countdown-area"></div>
+        <button id="addCdBtn" title="Add Countdown">+ Countdown</button>
+      </div>
+
+      <div id="countdowns-section">
+        <div id="countdowns-list"></div>
       </div>
 
       <div id="task-input-area">
@@ -67,10 +71,10 @@
     </div>
   </div>
 
-  <div id="countdown-modal" class="modal hidden">
+  <div id="cd-modal" class="modal hidden">
     <div class="modal-content modal-sm">
       <div class="modal-header">
-        <h2>Countdown</h2>
+        <h2 id="cd-modal-title">New Countdown</h2>
         <button class="close-modal">&times;</button>
       </div>
       <div class="modal-body">
@@ -82,8 +86,8 @@
           <label>Target Date & Time</label>
           <input type="datetime-local" id="cd-datetime" />
         </div>
-        <button id="cd-save-btn" class="btn-primary">Start Countdown</button>
-        <button id="cd-remove-btn" class="btn-danger" style="display:none;margin-top:8px">Remove Countdown</button>
+        <button id="cd-save-btn" class="btn-primary">Save</button>
+        <button id="cd-delete-btn" class="btn-danger" style="display:none;margin-top:8px">Delete</button>
       </div>
     </div>
   </div>
