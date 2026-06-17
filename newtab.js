@@ -154,6 +154,7 @@
           <input type="checkbox" class="task-checkbox" data-id="${t.id}" />
           <span class="task-text">${esc(t.title)}</span>
           <span class="task-time">${formatTime(t.createdAt)}</span>
+          <button class="task-edit" data-id="${t.id}" title="Edit">&#9998;</button>
           <div class="task-arrows">
             <button class="move-up" data-id="${t.id}" ${i === 0 ? 'disabled' : ''}>&#9650;</button>
             <button class="move-down" data-id="${t.id}" ${i === tasks.length - 1 ? 'disabled' : ''}>&#9660;</button>
@@ -455,6 +456,7 @@
 
     document.getElementById('taskList').addEventListener('click', e => {
       if (e.target.classList.contains('task-delete')) deleteTask(e.target.dataset.id);
+      if (e.target.classList.contains('task-edit')) editTask(e.target.dataset.id);
       if (e.target.classList.contains('move-up')) moveUp(e.target.dataset.id);
       if (e.target.classList.contains('move-down')) moveDown(e.target.dataset.id);
     });
