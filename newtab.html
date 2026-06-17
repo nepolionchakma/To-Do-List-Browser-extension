@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="bg-overlay"></div>
+
+    <header id="top-bar">
+      <div id="datetime">
+        <span id="date-display"></span>
+        <span id="time-display"></span>
+      </div>
+      <div id="top-actions">
+        <input type="text" id="searchInput" placeholder="Search tasks..." />
+        <button id="historyBtn" title="History">&#128203;</button>
+        <button id="themeToggle" title="Toggle Theme">&#127769;</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <div id="categories-bar">
+        <div id="categories-list"></div>
+        <button id="addCategoryBtn" title="Add Category">+ New Category</button>
+      </div>
+
+      <div id="task-input-area">
+        <input type="text" id="taskInput" placeholder="What needs to be done?" autofocus />
+        <button id="addTaskBtn">Add</button>
+      </div>
+
+      <div id="task-section">
+        <div id="active-tasks">
+          <ul id="taskList"></ul>
+          <div id="emptyState">
+            <p>No tasks yet. Add one above!</p>
+          </div>
+        </div>
+
+        <div id="completed-section">
+          <div id="completed-header">
+            <span>Completed</span>
+            <span id="completed-count">0</span>
+            <button id="toggleCompletedBtn">&#9660;</button>
+          </div>
+          <ul id="completedList" class="hidden"></ul>
+        </div>
+      </div>
+    </main>
+
+    <div id="history-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Task History</h2>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <ul id="historyList"></ul>
+          <p id="emptyHistory" class="muted">No completed tasks yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>
