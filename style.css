@@ -216,6 +216,74 @@ html, body {
   color: var(--accent);
 }
 
+/* Countdown */
+#countdown-area {
+  margin-left: auto;
+}
+
+.countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+  border: none;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.countdown-pill:hover {
+  opacity: 0.85;
+}
+
+.countdown-pill.empty {
+  background: none;
+  border: 1px dashed var(--text-muted);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.countdown-pill.empty:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.countdown-pill .cd-title {
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+.countdown-pill .cd-value {
+  letter-spacing: 0.02em;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: opacity 0.2s;
+}
+
+.btn-danger:hover {
+  opacity: 0.85;
+}
+
+.muted-label {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
 /* Task Input */
 #task-input-area {
   display: flex;
