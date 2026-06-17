@@ -1,39 +1,42 @@
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 :root {
-  --bg-overlay: rgba(0,0,0,0.35);
-  --card-bg: rgba(255,255,255,0.88);
-  --card-border: rgba(255,255,255,0.2);
+  --bg-overlay: rgba(0, 0, 0, 0.35);
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --card-border: rgba(255, 255, 255, 0.2);
   --text: #1e293b;
   --text-secondary: #64748b;
   --text-muted: #94a3b8;
   --accent: #6366f1;
   --accent-hover: #4f46e5;
-  --accent-light: rgba(99,102,241,0.1);
+  --accent-light: rgba(99, 102, 241, 0.1);
   --danger: #ef4444;
   --success: #22c55e;
   --radius: 10px;
   --radius-sm: 6px;
-  --shadow: 0 1px 4px rgba(0,0,0,0.06);
-  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 [data-theme="dark"] {
-  --bg-overlay: rgba(0,0,0,0.55);
-  --card-bg: rgba(15,23,42,0.9);
-  --card-border: rgba(255,255,255,0.08);
+  --bg-overlay: rgba(0, 0, 0, 0.55);
+  --card-bg: rgba(15, 23, 42, 0.9);
+  --card-border: rgba(255, 255, 255, 0.08);
   --text: #f1f5f9;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
-  --accent-light: rgba(99,102,241,0.15);
-  --shadow: 0 1px 4px rgba(0,0,0,0.2);
+  --accent-light: rgba(99, 102, 241, 0.15);
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
 }
 
-html, body {
+html,
+body {
   height: 100%;
   font-family: var(--font);
   color: var(--text);
@@ -60,7 +63,11 @@ html, body {
   transition: background 0.3s;
 }
 
-#top-bar, #main, #categories-bar, #task-input-area, #task-section {
+#top-bar,
+#main,
+#categories-bar,
+#task-input-area,
+#task-section {
   position: relative;
   z-index: 1;
 }
@@ -70,7 +77,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 28px;
+  padding: 5px 28px;
   background: var(--card-bg);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--card-border);
@@ -80,6 +87,7 @@ html, body {
   display: flex;
   align-items: baseline;
   gap: 12px;
+  align-items: center;
 }
 
 #date-display {
@@ -124,7 +132,9 @@ html, body {
   font-size: 18px;
   cursor: pointer;
   color: var(--text-secondary);
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 
 #top-actions button:hover {
@@ -202,18 +212,115 @@ html, body {
 
 #addCategoryBtn {
   background: none;
-  border: 1px dashed var(--text-muted);
+  border: 1px dashed rgba(255, 255, 255, 0.6);
   border-radius: 20px;
   padding: 6px 14px;
   font-size: 13px;
-  color: var(--text-muted);
+  color: #fff;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 #addCategoryBtn:hover {
+  border-color: #fff;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Bookmarks */
+#bookmarks-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+#bookmarks-list {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.bookmark-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  transition: all 0.2s;
+}
+
+.bookmark-icon:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  background: var(--accent-light);
+}
+
+.bookmark-icon img {
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.bookmark-icon .bm-actions {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  display: none;
+  gap: 2px;
+}
+
+.bookmark-icon:hover .bm-actions {
+  display: flex;
+}
+
+.bookmark-icon .bm-actions button {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.bookmark-icon .bm-edit {
+  background: var(--accent);
+  color: white;
+}
+
+.bookmark-icon .bm-delete {
+  background: var(--danger);
+  color: white;
+}
+
+#addBookmarkBtn {
+  background: none;
+  border: 1px dashed rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+#addBookmarkBtn:hover {
+  border-color: #fff;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 /* Countdowns */
@@ -296,18 +403,19 @@ html, body {
 
 #addCdBtn {
   background: none;
-  border: 1px dashed var(--text-muted);
+  border: 1px dashed rgba(255, 255, 255, 0.6);
   border-radius: 8px;
   padding: 5px 12px;
   font-size: 12px;
-  color: var(--text-muted);
+  color: #fff;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 #addCdBtn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: #fff;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .btn-danger {
@@ -397,22 +505,22 @@ html, body {
 .task-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 5px;
   background: var(--card-bg);
   backdrop-filter: blur(8px);
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
-  padding: 10px 14px;
+  padding: 6px 8px;
   box-shadow: var(--shadow);
   transition: background 0.2s;
 }
 
 .task-item:hover {
-  background: rgba(255,255,255,0.95);
+  background: rgba(255, 255, 255, 0.95);
 }
 
 [data-theme="dark"] .task-item:hover {
-  background: rgba(30,41,59,0.95);
+  background: rgba(30, 41, 59, 0.95);
 }
 
 .task-checkbox {
@@ -471,7 +579,9 @@ html, body {
   color: var(--text-muted);
   padding: 4px;
   opacity: 0;
-  transition: opacity 0.2s, color 0.2s;
+  transition:
+    opacity 0.2s,
+    color 0.2s;
   flex-shrink: 0;
 }
 
@@ -492,7 +602,9 @@ html, body {
   color: var(--text-muted);
   padding: 4px;
   opacity: 0;
-  transition: opacity 0.2s, color 0.2s;
+  transition:
+    opacity 0.2s,
+    color 0.2s;
   flex-shrink: 0;
 }
 
@@ -573,7 +685,7 @@ html, body {
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -595,7 +707,7 @@ html, body {
   max-height: 70vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
 }
 
 .modal-header {
@@ -636,6 +748,9 @@ html, body {
   border-bottom: 1px solid var(--card-border);
   font-size: 14px;
 }
+#historyList li div {
+  justify-content: space-between;
+}
 
 #historyList li:last-child {
   border-bottom: none;
@@ -653,11 +768,13 @@ html, body {
 }
 
 /* Hide scrollbar */
-#main, #task-section {
+#main,
+#task-section {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
-#main::-webkit-scrollbar, #task-section::-webkit-scrollbar {
+#main::-webkit-scrollbar,
+#task-section::-webkit-scrollbar {
   display: none;
 }
 

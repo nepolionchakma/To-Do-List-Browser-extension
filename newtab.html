@@ -23,6 +23,11 @@
     </header>
 
     <main id="main">
+      <div id="bookmarks-bar">
+        <div id="bookmarks-list"></div>
+        <button id="addBookmarkBtn" title="Add Link">+</button>
+      </div>
+
       <div id="categories-bar">
         <div id="categories-list"></div>
         <button id="addCategoryBtn" title="Add Category">+ New Category</button>
@@ -88,6 +93,27 @@
         </div>
         <button id="cd-save-btn" class="btn-primary">Save</button>
         <button id="cd-delete-btn" class="btn-danger" style="display:none;margin-top:8px">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="bm-modal" class="modal hidden">
+    <div class="modal-content modal-sm">
+      <div class="modal-header">
+        <h2 id="bm-modal-title">Add Link</h2>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="bm-title" placeholder="e.g. Gmail, GitHub..." />
+        </div>
+        <div class="form-group">
+          <label>URL</label>
+          <input type="text" id="bm-url" placeholder="https://..." />
+        </div>
+        <button id="bm-save-btn" class="btn-primary">Save</button>
+        <button id="bm-delete-btn" class="btn-danger" style="display:none;margin-top:8px">Delete</button>
       </div>
     </div>
   </div>
